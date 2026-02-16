@@ -1,0 +1,14 @@
+To push to GitHub:
+
+1. Open Terminal
+2. cd /Users/equipp/Desktop/Alumni/Alumni
+3. git push -u origin main
+4. Enter username: marellapujitha
+5. Enter password: [Your GitHub Personal Access Token]
+
+Get token from: https://github.com/settings/tokens
+- Click "Generate new token (classic)"
+- Select "repo" scope
+- Copy and use as password
+
+Repository: https://github.com/marellapujitha/alumni-linkedin-searcher

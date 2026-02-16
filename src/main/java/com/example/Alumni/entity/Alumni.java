@@ -1,5 +1,6 @@
 package com.example.Alumni.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -24,12 +25,14 @@ public class Alumni {
 
     private String name;
 
+    @Column(name = "current_role_name")
     private String currentRole;
 
     private String university;
 
     private String location;
 
+    @Column(length = 1000)
     private String linkedinHeadline;
 
     private Integer passoutYear;

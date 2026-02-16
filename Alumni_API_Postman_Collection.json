@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "Alumni LinkedIn Profile Searcher",
+    "description": "API collection for testing Alumni Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Search Alumni Profiles",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"university\": \"University of XYZ\",\n  \"designation\": \"Software Engineer\",\n  \"passoutYear\": 2020\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/alumni/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "alumni", "search"]
+        },
+        "description": "Search for alumni profiles based on university, designation, and optional passout year"
+      },
+      "response": []
+    },
+    {
+      "name": "Search Alumni - Without Passout Year",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"university\": \"VIT-AP University\",\n  \"designation\": \"Data Scientist\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/alumni/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "alumni", "search"]
+        },
+        "description": "Search without passout year (optional parameter)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Alumni",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/alumni/all",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "alumni", "all"]
+        },
+        "description": "Retrieve all saved alumni profiles from database"
+      },
+      "response": []
+    },
+    {
+      "name": "Search Alumni - Validation Error (Missing Fields)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"university\": \"\",\n  \"designation\": \"\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/alumni/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "alumni", "search"]
+        },
+        "description": "Test validation - should return error for blank fields"
+      },
+      "response": []
+    }
+  ]
+}

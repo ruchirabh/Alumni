@@ -1,18 +1,12 @@
 package com.example.Alumni.Test;
 
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.anyList;
-
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-
 import com.example.Alumni.Repository.AlumniRepository;
 import com.example.Alumni.client.PhantomBusterClient;
 import com.example.Alumni.dto.AlumniRequestDTO;
@@ -30,36 +24,26 @@ class AlumniServiceTest {
     @InjectMocks
     private AlumniServiceImpl alumniService;
 
-    // Initialize mocks
     public AlumniServiceTest() {
         MockitoAnnotations.openMocks(this);
     }
 
     @Test
     void testSearchAndSaveAlumni() {
-
-        // Arrange
         AlumniRequestDTO request = new AlumniRequestDTO();
         request.setUniversity("VIT-AP");
         request.setDesignation("Software Engineer");
 
         List<AlumniResponseDTO> mockList = List.of(
-                AlumniResponseDTO.builder()
-                        .name("John")
-                        .build()
+                AlumniResponseDTO.builder().name("John").build()
         );
 
-        when(phantomBusterClient.searchAlumni(request))
-                .thenReturn(mockList);
+        when(phantomBusterClient.searchAlumni(request)).thenReturn(mockList);
 
-        // Act
-        List<AlumniResponseDTO> result =
-                alumniService.searchAndSaveAlumni(request);
+        List<AlumniResponseDTO> result = alumniService.searchAndSaveAlumni(request);
 
-        // Assert
         assertNotNull(result);
         assertEquals(1, result.size());
-
         verify(alumniRepository).saveAll(anyList());
     }
 }
